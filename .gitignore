@@ -1,0 +1,30 @@
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+vendor/
+
+# Salidas generadas
+frontend-export-check/
+dist/
+web-build/
+
+# Copias de seguridad y volcados locales
+*.tar
+*.sql
+*.bak
+TFC_backup_*/
+
+# Temporales
+*.tmp.js
+*.log
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

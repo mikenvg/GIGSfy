@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "GIGSfy",
+    "slug": "gigsfy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tfc.artists",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "GIGSfy necesita acceso a tu galería para que puedas subir fotos y vídeos a tu muro.",
+        "NSCameraUsageDescription": "GIGSfy necesita acceso a la cámara para que puedas hacer fotos y vídeos para tu muro.",
+        "NSMicrophoneUsageDescription": "GIGSfy necesita acceso al micrófono para grabar vídeos con sonido.",
+        "NSAppleMusicUsageDescription": "GIGSfy necesita acceso a tu biblioteca de audio para subir audios a tu muro.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      }
+    },
+    "android": {
+      "backgroundColor": "#285A48",
+      "package": "com.tfc.artists",
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "favicon": "#285A48"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GIGSfy necesita acceso a tus fotos y vídeos para subirlos a tu muro.",
+          "cameraPermission": "GIGSfy necesita acceso a la cámara para que puedas grabar contenido."
+        }
+      ],
+      "expo-video",
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "color": "#285A48",
+          "defaultChannel": "default"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-status-bar",
+      "expo-asset"
+    ]
+  }
+}
