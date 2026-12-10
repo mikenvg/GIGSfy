@@ -34,10 +34,7 @@ TFC/
 ├── frontend/        # App Expo / React Native
 │   ├── App.js                 # Navegación + barra inferior flotante
 │   └── src/{screens,components,context,hooks,services,theme,config}
-└── docs/
-    ├── ROADMAP.md             # Estado y pendientes hasta el 22/12
-    ├── decisiones.md          # ADRs (decisiones técnicas justificadas)
-    └── ESQUEMAS_PROYECTO.md
+└── docs/            # Documentación de entrega y memoria (carpeta local, no incluida en el repositorio)
 ```
 
 ## Funcionalidades
@@ -156,4 +153,4 @@ Todas las rutas salvo registro y login requieren `Authorization: Bearer <token>`
 - El chat usa polling (12–15 s), no WebSockets.
 - Los emails en desarrollo se capturan con Mailpit (Laragon): arráncalo con `C:\laragon\bin\mailpit\1.22.3\mailpit.exe` y abre http://localhost:8025 para verlos. Para email real hay que configurar un SMTP en `MAIL_*` del `.env`.
 
-El plan para cerrarlas está en [docs/ROADMAP.md](docs/ROADMAP.md). Las decisiones técnicas están en [docs/decisiones.md](docs/decisiones.md).
+El roadmap, las decisiones técnicas y la memoria se mantienen en la carpeta local `docs/`, fuera del repositorio público.

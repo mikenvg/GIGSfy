@@ -11,6 +11,10 @@ vendor/
 frontend-export-check/
 dist/
 web-build/
+.phpunit.result.cache
+
+# Documentación de entrega (se mantiene fuera del repositorio)
+docs/
 
 # Copias de seguridad y volcados locales
 *.tar
