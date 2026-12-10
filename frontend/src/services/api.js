@@ -56,6 +56,19 @@ export const authAPI = {
     return await api.post('/logout');
   },
 
+  forgotPassword: async (email) => {
+    return await api.post('/forgot-password', { email });
+  },
+
+  resetPassword: async (email, code, password, passwordConfirmation) => {
+    return await api.post('/reset-password', {
+      email,
+      code,
+      password,
+      password_confirmation: passwordConfirmation,
+    });
+  },
+
   getProfile: async () => {
     return await api.get('/user');
   },

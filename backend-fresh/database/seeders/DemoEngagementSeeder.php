@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\DB;
  */
 class DemoEngagementSeeder extends Seeder
 {
-    private const DEMO_ARTISTS = [46, 23, 7]; // Xoán Doval, Lucía Vallés, DJ Ariza
+    // Cuentas de demo que deben tener postulaciones en los tres estados.
+    private const DEMO_ARTIST_EMAILS = ['xoan.doval@gigsfy.com', 'lucia.vales@gigsfy.com', 'dj.ariza@demo.com'];
 
     private array $mediaComments = [
         '¡Qué pasada! 🔥', 'Brutal, se me ha puesto la piel de gallina', 'Ojalá haber estado allí',
@@ -142,7 +143,8 @@ class DemoEngagementSeeder extends Seeder
         $active = $events->where('status', 'active')->values();
 
         // Cuentas de demo con postulaciones en los tres estados.
-        foreach (self::DEMO_ARTISTS as $k => $artistId) {
+        $demoArtists = User::whereIn('email', self::DEMO_ARTIST_EMAILS)->pluck('id');
+        foreach ($demoArtists as $artistId) {
             if (!$artistIds->contains($artistId)) continue;
             $picked = $active->shuffle()->take(5)->values();
             $statuses = ['pending', 'pending', 'accepted', 'rejected', 'pending'];

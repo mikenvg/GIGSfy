@@ -113,6 +113,30 @@
 
 ---
 
+## ADR-014 · Recuperación de contraseña por código de 6 dígitos
+
+- **Contexto:** no existía flujo de "olvidé mi contraseña". El mecanismo estándar de Laravel envía un enlace pensado para web.
+- **Decisión:** `POST /api/forgot-password` genera un código numérico de 6 dígitos que se guarda hasheado en `password_reset_tokens` (caduca a los 60 min) y se envía por email con una plantilla corporativa; `POST /api/reset-password` verifica el código, actualiza la contraseña y revoca todos los tokens de Sanctum del usuario. Ambas rutas van bajo `throttle:auth` y `forgot-password` siempre responde éxito para no permitir enumerar cuentas registradas.
+- **Motivo:** en una app móvil el código es mejor UX que el enlace (no depende de deep links ni del navegador). El hash del código y la expiración mantienen el mismo nivel de seguridad que el broker nativo. Se descartó `Password::` de Laravel porque su flujo está orientado a URLs web. En desarrollo el email se captura con Mailpit (Laragon, puerto 1025), configurable a SMTP real en producción.
+
+---
+
+## ADR-015 · Mapa de eventos con pines por tipo
+
+- **Contexto:** el mapa solo existía en el detalle del evento y la mayoría de eventos no tenían coordenadas.
+- **Decisión:** alternador lista/mapa en `SearchEventsScreen` que pinta los eventos filtrados con `react-native-maps` (pin coloreado por tipo de evento y navegación al detalle desde el callout), encuadrando automáticamente los resultados con `fitToCoordinates`. `DemoEventCoordsSeeder` asigna coordenadas por ciudad con un desplazamiento determinista para que los pines no se solapen.
+- **Motivo:** aprovecha las coordenadas y la librería ya integradas; el mapa reutiliza los mismos filtros de la lista sin duplicar lógica. Se descartó clustering por innecesario con el volumen de eventos de la demo.
+
+---
+
+## ADR-016 · Demo reproducible con un solo comando (DemoSeeder)
+
+- **Contexto:** los datos de demo se habían construido iterando seeders a mano durante meses; reconstruir la BD en otro PC era frágil (IDs de usuario hardcodeados, avatares referenciados por id, fechas de eventos fijas de 2025).
+- **Decisión:** `DemoSeeder` orquesta todos los seeders en orden de dependencias (`php artisan migrate:fresh --seed --seeder=DemoSeeder`). Se corrigieron las fragilidades: `DemoEngagementSeeder` busca usuarios por email, los avatares se indexan por email (fallback por id) y las fechas de eventos son dinámicas relativas a hoy.
+- **Motivo:** instalación de demo reproducible en un PC limpio en un comando — imprescindible para la entrega y para cualquier reinstalación futura.
+
+---
+
 ## Plantilla para nuevas decisiones
 
 ```

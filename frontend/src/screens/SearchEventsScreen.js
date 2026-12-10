@@ -1,14 +1,23 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, FlatList, ScrollView, ActivityIndicator, Alert, RefreshControl, TouchableOpacity } from 'react-native';
 import {
-  Search, Calendar, MapPin, Users, X, SlidersHorizontal,
+  Search, Calendar, MapPin, Users, X, SlidersHorizontal, List, Map as MapIcon,
 } from 'lucide-react-native';
+import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { Screen, Header, Text, Card, Input, Chip, Badge, Avatar, EmptyState } from '../components/ui';
 import { useTheme } from '../theme';
 import { eventsAPI } from '../services/api';
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+
+// Colores de pin por tipo de evento, coherentes con los badges de la lista.
+const PIN_COLORS = {
+  Festival: '#d97706',
+  Concierto: '#7c3aed',
+  Showcase: '#059669',
+};
+const PIN_DEFAULT = '#285A48';
 
 const SearchEventsScreen = ({ navigation }) => {
   const { colors, spacing } = useTheme();
@@ -18,6 +27,8 @@ const SearchEventsScreen = ({ navigation }) => {
   const [q, setQ] = useState('');
   const [type, setType] = useState('');
   const [city, setCity] = useState('');
+  const [viewMode, setViewMode] = useState('list'); // 'list' | 'map'
+  const mapRef = useRef(null);
 
   const load = useCallback(async () => {
     try {
@@ -47,6 +58,21 @@ const SearchEventsScreen = ({ navigation }) => {
 
   const hasFilters = q || type || city;
   const clear = () => { setQ(''); setType(''); setCity(''); };
+
+  // Eventos con coordenadas, sobre los que se puede pintar un pin en el mapa.
+  const mappable = filtered.filter(e => e.latitude != null && e.longitude != null);
+
+  // Encuadra el mapa en todos los pines visibles cuando cambian los filtros o se entra al mapa.
+  useEffect(() => {
+    if (viewMode !== 'map' || !mapRef.current || mappable.length === 0) return;
+    const t = setTimeout(() => {
+      mapRef.current?.fitToCoordinates(
+        mappable.map(e => ({ latitude: Number(e.latitude), longitude: Number(e.longitude) })),
+        { edgePadding: { top: 60, right: 60, bottom: 60, left: 60 }, animated: true }
+      );
+    }, 400);
+    return () => clearTimeout(t);
+  }, [viewMode, mappable.length]);
 
   const renderEvent = ({ item }) => (
     <Card variant="elevated" padding="md" onPress={() => navigation.navigate('EventDetail', { eventId: item.id })}>
@@ -133,12 +159,37 @@ const SearchEventsScreen = ({ navigation }) => {
           <Text variant="caption" tone="muted">
             {filtered.length} resultado{filtered.length !== 1 ? 's' : ''}
           </Text>
-          {hasFilters ? (
-            <TouchableOpacity onPress={clear} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <X size={12} color={colors.brand} />
-              <Text variant="caption" tone="brand" style={{ fontFamily: 'Inter_700Bold' }}>Limpiar filtros</Text>
-            </TouchableOpacity>
-          ) : null}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            {hasFilters ? (
+              <TouchableOpacity onPress={clear} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <X size={12} color={colors.brand} />
+                <Text variant="caption" tone="brand" style={{ fontFamily: 'Inter_700Bold' }}>Limpiar filtros</Text>
+              </TouchableOpacity>
+            ) : null}
+            {/* Alternador lista/mapa */}
+            <View style={{ flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 999, padding: 2 }}>
+              {[
+                { key: 'list', Icon: List },
+                { key: 'map', Icon: MapIcon },
+              ].map(({ key, Icon }) => {
+                const active = viewMode === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    onPress={() => setViewMode(key)}
+                    hitSlop={4}
+                    style={{
+                      width: 34, height: 26, borderRadius: 999,
+                      alignItems: 'center', justifyContent: 'center',
+                      backgroundColor: active ? colors.brand : 'transparent',
+                    }}
+                  >
+                    <Icon size={14} color={active ? '#fff' : colors.textMuted} />
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </View>
         </View>
       </View>
 
@@ -146,6 +197,49 @@ const SearchEventsScreen = ({ navigation }) => {
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <ActivityIndicator color={colors.brand} />
         </View>
+      ) : viewMode === 'map' ? (
+        mappable.length === 0 ? (
+          <View style={{ flex: 1, justifyContent: 'center', padding: spacing.lg }}>
+            <EmptyState
+              icon={<MapPin />}
+              title="Sin eventos en el mapa"
+              description="Ningún evento de los resultados tiene ubicación geolocalizada."
+            />
+          </View>
+        ) : (
+          <View style={{ flex: 1, margin: spacing.lg, marginTop: spacing.sm, borderRadius: 16, overflow: 'hidden' }}>
+            <MapView
+              ref={mapRef}
+              provider={PROVIDER_DEFAULT}
+              style={{ flex: 1 }}
+              initialRegion={{
+                latitude: 40.3,
+                longitude: -3.7,
+                latitudeDelta: 7,
+                longitudeDelta: 7,
+              }}
+            >
+              {mappable.map(ev => (
+                <Marker
+                  key={ev.id}
+                  coordinate={{ latitude: Number(ev.latitude), longitude: Number(ev.longitude) }}
+                  pinColor={PIN_COLORS[ev.type] || PIN_DEFAULT}
+                  title={ev.name}
+                  description={`${formatDate(ev.date)} · ${ev.location || ''}`}
+                  onCalloutPress={() => navigation.navigate('EventDetail', { eventId: ev.id })}
+                />
+              ))}
+            </MapView>
+            <View style={{ position: 'absolute', bottom: 10, left: 10, right: 10, flexDirection: 'row', gap: spacing.md, backgroundColor: colors.surface, borderRadius: 12, padding: spacing.sm, opacity: 0.95 }}>
+              {[['Festival', PIN_COLORS.Festival], ['Concierto', PIN_COLORS.Concierto], ['Showcase', PIN_COLORS.Showcase], ['Otro', PIN_DEFAULT]].map(([label, color]) => (
+                <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
+                  <Text variant="caption" tone="muted">{label}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        )
       ) : (
         <FlatList
           data={filtered}

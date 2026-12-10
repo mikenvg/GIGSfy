@@ -42,13 +42,13 @@ TFC/
 
 ## Funcionalidades
 
-- **Autenticación:** registro, login y logout con Sanctum; onboarding inicial; rate limiting (5 intentos/min en auth, 60 peticiones/min en la API).
+- **Autenticación:** registro, login y logout con Sanctum; onboarding inicial; rate limiting (5 intentos/min en auth, 60 peticiones/min en la API). Recuperación de contraseña por código de 6 dígitos enviado por email (caduca en 60 min, revoca las sesiones al cambiarla).
 - **Feed:** publicaciones de fotos, vídeos y audios + eventos, ordenadas por puntuación:
   `score = 0.30·recencia + 0.20·match de géneros + 0.20·favorito + 0.15·popularidad + 0.15·relación`.
   Pestañas Para ti / Siguiendo / Cerca (radio de 50 km con Haversine). Paginación por cursor de 20 en 20. Vídeos en autoplay silenciado; tocar activa el sonido.
 - **Interacción:** likes, comentarios con respuestas, guardar publicaciones (sección Guardados), compartir, seguir artistas/eventos. Likes, comentarios y guardados usan relaciones polimórficas (posts y eventos).
 - **Perfiles:** muro de contenido del artista (foto, vídeo, audio), perfil público de artista y de promotor, avatares/logos, seguidores y valoraciones.
-- **Eventos:** crear (botón "Crear evento" en el perfil del promotor), editar, cancelar, portada y tipo (DJ Set, Concierto, Festival, Showcase…), detalle con mapa, búsqueda.
+- **Eventos:** crear (botón "Crear evento" en el perfil del promotor), editar, cancelar, portada y tipo (DJ Set, Concierto, Festival, Showcase…), detalle con mapa, búsqueda con filtros y **mapa general** con pines coloreados por tipo.
 - **Postulaciones:** el artista se postula; el promotor acepta o rechaza. En el perfil, "Mis postulaciones" muestra las 3 últimas y se despliega.
 - **Matching:** aviso a los artistas cuyos géneros encajan con un evento nuevo.
 - **Chat:** conversaciones 1 a 1 con badge Artista/Promotor y contador de no leídos (polling).
@@ -80,18 +80,13 @@ php artisan db:seed           # badges
 
 ### 2. Datos de demo
 
-Los seeders de demo cargan usuarios, media real, portadas, avatares e interacciones a partir de `database/seeders/demo-media/`:
+Un solo comando reconstruye toda la demo (usuarios, media real, portadas, avatares, coordenadas, postulaciones, comentarios y likes) sobre una base de datos vacía:
 
 ```powershell
-php artisan db:seed --class=DemoUsersSeeder
-php artisan db:seed --class=VigoUsersSeeder
-php artisan db:seed --class=FinalUsersSeeder
-php artisan db:seed --class=EventSeeder
-php artisan db:seed --class=DemoMediaSeeder        # fotos, vídeos y audios -> storage/app/public/media/{user_id}
-php artisan db:seed --class=DemoEventCoversSeeder  # portada de cada evento
-php artisan db:seed --class=DemoAvatarsSeeder      # fotos de artistas y logos de salas
-php artisan db:seed --class=DemoEngagementSeeder   # comentarios, respuestas, postulaciones y likes (regenera los likes)
+php artisan migrate:fresh --seed --seeder=DemoSeeder
 ```
+
+`DemoSeeder` orquesta todos los seeders en orden de dependencias. Ejecutado así ya no hace falta nada más; si se quieren lanzar por separado, el orden es: `BadgeSeeder` → `UserSeeder` → `DemoUsersSeeder` → `VigoUsersSeeder` → `FinalUsersSeeder` → `EventSeeder` → `DemoEventCoordsSeeder` → `ApplicationSeeder` → `DemoMediaSeeder` → `DemoEventCoversSeeder` → `DemoAvatarsSeeder` → `DemoEngagementSeeder`.
 
 Créditos de las imágenes libres: `database/seeders/demo-media/avatars/CREDITS.txt`.
 
@@ -142,7 +137,7 @@ Todas las rutas salvo registro y login requieren `Authorization: Bearer <token>`
 
 | Área | Rutas principales |
 | --- | --- |
-| Auth | `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET/PUT /api/user`, `POST /api/user/profile-image` |
+| Auth | `POST /api/register`, `POST /api/login`, `POST /api/logout`, `POST /api/forgot-password`, `POST /api/reset-password`, `GET/PUT /api/user`, `POST /api/user/profile-image` |
 | Feed | `GET /api/feed`, `GET /api/discovery` |
 | Media | `GET/POST /api/media`, `POST /api/media/reorder`, `DELETE /api/media/{id}`, `GET /api/users/{id}/media` |
 | Eventos | `GET/POST /api/events`, `GET/PUT/DELETE /api/events/{id}`, `POST /api/events/{id}/cancel` |
@@ -159,6 +154,6 @@ Todas las rutas salvo registro y login requieren `Authorization: Bearer <token>`
 - El backend corre en local (PC + Wi-Fi); no está desplegado.
 - Las notificaciones push no funcionan en Expo Go (requieren build propia con EAS). Las notificaciones dentro de la app sí.
 - El chat usa polling (12–15 s), no WebSockets.
-- No hay recuperación de contraseña.
+- Los emails en desarrollo se capturan con Mailpit (Laragon): arráncalo con `C:\laragon\bin\mailpit\1.22.3\mailpit.exe` y abre http://localhost:8025 para verlos. Para email real hay que configurar un SMTP en `MAIL_*` del `.env`.
 
 El plan para cerrarlas está en [docs/ROADMAP.md](docs/ROADMAP.md). Las decisiones técnicas están en [docs/decisiones.md](docs/decisiones.md).

@@ -95,6 +95,10 @@ const LoginScreen = ({ navigation }) => {
             >
               Iniciar sesión
             </Button>
+
+            <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')} style={{ alignSelf: 'center', paddingVertical: spacing.xs }}>
+              <Text variant="small" tone="brand">¿Olvidaste tu contraseña?</Text>
+            </TouchableOpacity>
           </View>
 
           {/* Link a registro */}

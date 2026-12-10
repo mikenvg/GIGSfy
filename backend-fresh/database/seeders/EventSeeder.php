@@ -15,7 +15,7 @@ class EventSeeder extends Seeder
         Event::create([
             'name'         => 'Noches de Indie — Sala Caracol',
             'description'  => 'Una noche dedicada al mejor indie nacional e internacional. Buscamos artistas con propuesta propia, sonido auténtico y capacidad de conectar con el público. El escenario de Sala Caracol lleva más de 20 años siendo referente en Madrid para músicos emergentes.\n\nEl evento contará con sonido profesional, técnico de monitores, y cobertura fotográfica para todos los artistas participantes. Aforo máximo de 300 personas.',
-            'date'         => '2025-07-18',
+            'date'         => now()->addDays(21)->format('Y-m-d'),
             'time'         => '21:00',
             'location'     => 'Sala Caracol, Madrid',
             'type'         => 'Concierto',
@@ -29,7 +29,7 @@ class EventSeeder extends Seeder
         Event::create([
             'name'         => 'Festival GIGSfy Open Air 2025',
             'description'  => 'El festival de verano de GIGSfy regresa en su segunda edición con un escenario al aire libre en el Parque del Retiro. Un evento único para dar visibilidad a artistas emergentes ante miles de asistentes.\n\nBuscamos propuestas de todos los estilos: desde el pop más comercial hasta el jazz más experimental. El festival tiene como objetivo crear un espacio de descubrimiento musical para el público madrileño.',
-            'date'         => '2025-08-23',
+            'date'         => now()->addDays(45)->format('Y-m-d'),
             'time'         => '17:00',
             'location'     => 'Parque del Retiro, Madrid',
             'type'         => 'Festival',

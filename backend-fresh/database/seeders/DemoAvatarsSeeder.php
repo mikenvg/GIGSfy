@@ -18,7 +18,10 @@ class DemoAvatarsSeeder extends Seeder
         $count = 0;
 
         foreach (User::all() as $user) {
-            $src = "{$dir}/{$user->id}.jpg";
+            // Se busca primero por email (reproducible en una BD reconstruida,
+            // donde los IDs cambian) y se mantiene el fallback por ID.
+            $src = "{$dir}/{$user->email}.jpg";
+            if (!is_file($src)) $src = "{$dir}/{$user->id}.jpg";
             if (!is_file($src)) continue;
             if ($user->avatar && !str_contains($user->avatar, 'demo-avatar')) continue;
 

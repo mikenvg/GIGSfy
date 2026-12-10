@@ -2,36 +2,35 @@
 
 > **Contexto:** FP Grado Superior DAM. Objetivo: una app que no se rompe en la demo, decisiones técnicas justificadas y una defensa sólida.
 >
-> **Estado a 30/11/2026:** versión casi final. Backend y app completos para la demo; quedan despliegue, push reales, chat en tiempo real, recuperación de contraseña y documentación final.
+> **Estado a 11/12/2026:** versión de entrega. Recuperación de contraseña, mapa de eventos y demo reproducible implementados; quedan memoria, vídeo y ensayo. Despliegue, push reales y chat en tiempo real pasan a líneas futuras.
 
 ---
 
 ## Pendiente por prioridad
 
-### Alta (antes de la revisión / primera semana de diciembre)
+### Alta (antes de la entrega del 12/12 a las 23:59)
 
 - [x] **Repositorio en GitHub** — proyecto subido con `.gitignore` sin secretos (`.env`), dependencias (`vendor`, `node_modules`) ni copias de seguridad.
 - [x] **README y ROADMAP actualizados** con el estado real del proyecto.
-- [ ] **Flujo de trabajo con git hasta el 22/12** — commits pequeños y descriptivos (`feat:`, `fix:`, `docs:`); ramas `feature/*` para cambios grandes y `main` siempre estable.
-- [ ] **Instalación de demo reproducible** — script o seeder único (`DemoSeeder`) que reconstruya la BD de demo en un PC limpio con un solo comando.
-- [ ] **Prueba completa en el iPhone** de los últimos cambios (muro del artista, logo transparente, crear evento) y grabación del vídeo.
+- [x] **Instalación de demo reproducible** — `php artisan migrate:fresh --seed --seeder=DemoSeeder` reconstruye la BD de demo en un PC limpio con un solo comando.
+- [x] **Recuperar contraseña** — código de 6 dígitos por email (pantallas de solicitud y reseteo, emails capturados con Mailpit en desarrollo).
+- [x] **Mapa general de eventos** — alternador lista/mapa en la búsqueda con pines por tipo y navegación al detalle.
+- [ ] **Memoria final** (20–25 págs) y **vídeo** de la aplicación.
+- [ ] **Prueba completa en el iPhone** de los últimos cambios (reset de contraseña, mapa) y commit/push final.
 
-### Media (diciembre, semanas 1–2)
+### Líneas futuras (documentadas para la defensa, fuera del alcance de la entrega)
 
 - [ ] **Despliegue del backend** — Laravel + MySQL en Railway / Render / VPS con HTTPS, para que la app no dependa del PC ni de la Wi-Fi. Media en almacenamiento persistente.
 - [ ] **Notificaciones push reales** — build propia con EAS (Expo Go no las soporta). Las notificaciones dentro de la app ya funcionan.
-- [ ] **Chat en tiempo real** — Laravel Reverb + `laravel-echo` en el cliente para sustituir el polling (12–15 s). Indicador "escribiendo…" y leídos en vivo. Si no da tiempo: línea futura.
-
-### Baja (si sobra tiempo; si no, líneas futuras en la defensa)
-
-- [ ] **Recuperar contraseña** — "¿Olvidaste tu contraseña?" con email y token (`Password::sendResetLink`).
-- [ ] **Mapa general de eventos** — pines de todos los eventos cercanos con filtro por radio (hoy el mapa solo está en el detalle del evento).
+- [ ] **Chat en tiempo real** — Laravel Reverb + `laravel-echo` en el cliente para sustituir el polling (12–15 s). Indicador "escribiendo…" y leídos en vivo.
+- [ ] **Email transaccional real** — SMTP de producción para el reset de contraseña (en desarrollo se usa Mailpit).
 - [ ] **Unificar librerías de interfaz** — retirar `react-native-elements` (obsoleta) y `react-native-paper` en favor del design system propio.
 - [ ] **Refactor de `ProfileScreen`** (~60 KB) en subcomponentes y hooks.
 - [ ] **Accesibilidad** — `accessibilityLabel` en botones de icono, tamaños táctiles y contraste.
 - [ ] **Optimización** — caché de imágenes, lazy loading y tiempos de arranque.
+- [ ] **Clustering del mapa** — cuando el volumen de eventos lo requiera.
 
-### Documentación y defensa (diciembre, semanas 2–3)
+### Documentación y defensa (después de la entrega, 12–22/12)
 
 - [ ] **Memoria técnica** — introducción, requisitos, diseño, implementación, pruebas, conclusiones y líneas futuras.
 - [ ] **Diagramas** — E/R de la BD, arquitectura, casos de uso y secuencia (postularse a un evento).
@@ -46,9 +45,8 @@
 
 | Fechas | Foco |
 | --- | --- |
-| 30/11 – 07/12 | Prioridad alta: repo, instalación reproducible, prueba en iPhone, vídeo |
-| 08/12 – 14/12 | Despliegue del backend, build EAS y push. Chat en tiempo real si da tiempo |
-| 15/12 – 18/12 | Memoria, diagramas, regresión y prioridad baja que quepa |
+| 10/12 – 12/12 | Entrega: features de cierre (reset, mapa, demo reproducible), memoria y vídeo |
+| 15/12 – 18/12 | Regresión en iPhone, pulido de la memoria y diagramas |
 | 19/12 – 21/12 | Colchón y ensayo de la defensa |
 | **22/12** | **Presentación** |
 
