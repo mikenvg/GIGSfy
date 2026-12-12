@@ -2,7 +2,7 @@
 
 Aplicación móvil que conecta **artistas** (músicos, DJs, bandas) con **salas y promotores**. Los artistas publican su contenido (fotos, vídeos y audios) y se postulan a eventos; los promotores publican eventos, revisan postulaciones y contactan con los artistas por chat.
 
-Proyecto de Fin de Ciclo (FP Grado Superior DAM). Presentación: **22 de diciembre de 2026**.
+Proyecto de Fin de Ciclo (FP Grado Superior DAM). Presentación: **16 de diciembre de 2026**.
 
 ---
 
