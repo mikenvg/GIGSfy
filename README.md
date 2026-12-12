@@ -152,5 +152,3 @@ Todas las rutas salvo registro y login requieren `Authorization: Bearer <token>`
 - Las notificaciones push no funcionan en Expo Go (requieren build propia con EAS). Las notificaciones dentro de la app sí.
 - El chat usa polling (12–15 s), no WebSockets.
 - Los emails en desarrollo se capturan con Mailpit (Laragon): arráncalo con `C:\laragon\bin\mailpit\1.22.3\mailpit.exe` y abre http://localhost:8025 para verlos. Para email real hay que configurar un SMTP en `MAIL_*` del `.env`.
-
-El roadmap, las decisiones técnicas y la memoria se mantienen en la carpeta local `docs/`, fuera del repositorio público.
