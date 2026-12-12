@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   View, ScrollView, ActivityIndicator, Alert, Modal, TextInput,
-  Image, Platform, Linking, TouchableOpacity,
+  Image, Platform, Linking, TouchableOpacity, KeyboardAvoidingView,
 } from 'react-native';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import {
@@ -607,107 +607,127 @@ const EventDetailScreen = ({ route, navigation }) => {
       </ScrollView>
 
       {/* Modal: enviar solicitud */}
-      <Modal visible={showApplicationModal} transparent animationType="slide">
+      <Modal
+        visible={showApplicationModal}
+        transparent
+        animationType="slide"
+        keyboardBehavior="padding"
+      >
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}>
-          <View style={{
-            backgroundColor: colors.surface,
-            borderTopLeftRadius: 24, borderTopRightRadius: 24,
-            padding: spacing.xl,
-          }}>
-            <Text variant="h2" style={{ marginBottom: 4 }}>Enviar solicitud</Text>
-            <Text variant="small" tone="muted" style={{ marginBottom: spacing.md }}>Presenta tu propuesta al promotor</Text>
-            <TextInput
-              style={{
-                backgroundColor: colors.surfaceAlt,
-                borderRadius: 12,
-                padding: 14,
-                fontSize: 14,
-                fontFamily: 'Inter_500Medium',
-                color: colors.text,
-                minHeight: 100,
-                textAlignVertical: 'top',
-                marginBottom: spacing.md,
-              }}
-              placeholder="Cuéntanos sobre ti y por qué quieres participar..."
-              placeholderTextColor={colors.textMuted}
-              multiline
-              numberOfLines={5}
-              value={applicationMessage}
-              onChangeText={setApplicationMessage}
-            />
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <Button
-                variant="ghost"
-                style={{ flex: 1 }}
-                onPress={() => { setShowApplicationModal(false); setApplicationMessage(''); }}
-                disabled={applying}
-              >
-                Cancelar
-              </Button>
-              <Button
-                variant="primary"
-                style={{ flex: 1 }}
-                loading={applying}
-                onPress={confirmApplication}
-              >
-                Enviar
-              </Button>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={0}>
+            <View style={{
+              backgroundColor: colors.surface,
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+              padding: spacing.xl,
+              paddingBottom: spacing.xl,
+              width: '100%',
+            }}>
+              <Text variant="h2" style={{ marginBottom: 4 }}>Enviar solicitud</Text>
+              <Text variant="small" tone="muted" style={{ marginBottom: spacing.md }}>Presenta tu propuesta al promotor</Text>
+              <TextInput
+                style={{
+                  backgroundColor: colors.surfaceAlt,
+                  borderRadius: 12,
+                  padding: 14,
+                  fontSize: 14,
+                  fontFamily: 'Inter_500Medium',
+                  color: colors.text,
+                  minHeight: 100,
+                  textAlignVertical: 'top',
+                  marginBottom: spacing.md,
+                }}
+                placeholder="Cuéntanos sobre ti y por qué quieres participar..."
+                placeholderTextColor={colors.textMuted}
+                multiline
+                numberOfLines={5}
+                value={applicationMessage}
+                onChangeText={setApplicationMessage}
+              />
+              <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm }}>
+                <Button
+                  variant="ghost"
+                  style={{ flex: 1 }}
+                  onPress={() => { setShowApplicationModal(false); setApplicationMessage(''); }}
+                  disabled={applying}
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  variant="primary"
+                  style={{ flex: 1 }}
+                  loading={applying}
+                  onPress={confirmApplication}
+                >
+                  Enviar
+                </Button>
+              </View>
             </View>
-          </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
 
       {/* Modal: cancelar evento */}
-      <Modal visible={showCancelModal} transparent animationType="slide">
+      <Modal
+        visible={showCancelModal}
+        transparent
+        animationType="slide"
+        keyboardBehavior="padding"
+      >
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' }}>
-          <View style={{
-            backgroundColor: colors.surface,
-            borderTopLeftRadius: 24, borderTopRightRadius: 24,
-            padding: spacing.xl,
-          }}>
-            <Text variant="h2" style={{ marginBottom: 4 }}>Cancelar evento</Text>
-            <Text variant="small" tone="muted" style={{ marginBottom: spacing.md }}>
-              Esta acción notificará a todos los artistas con postulación activa.
-            </Text>
-            <TextInput
-              style={{
-                backgroundColor: colors.surfaceAlt,
-                borderRadius: 12,
-                padding: 14,
-                fontSize: 14,
-                fontFamily: 'Inter_500Medium',
-                color: colors.text,
-                minHeight: 100,
-                textAlignVertical: 'top',
-                marginBottom: spacing.md,
-              }}
-              placeholder="Motivo (opcional)"
-              placeholderTextColor={colors.textMuted}
-              multiline
-              numberOfLines={4}
-              value={cancelReason}
-              onChangeText={setCancelReason}
-              maxLength={500}
-            />
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <Button
-                variant="ghost"
-                style={{ flex: 1 }}
-                onPress={() => { setShowCancelModal(false); setCancelReason(''); }}
-                disabled={cancelling}
-              >
-                Volver
-              </Button>
-              <Button
-                variant="primary"
-                style={{ flex: 1, backgroundColor: colors.danger }}
-                loading={cancelling}
-                onPress={confirmCancel}
-              >
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={0}>
+            <View style={{
+              backgroundColor: colors.surface,
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+              padding: spacing.xl,
+              paddingBottom: spacing.xl,
+              width: '100%',
+            }}>
+              <Text variant="h2" style={{ marginBottom: 4 }}>Cancelar evento</Text>
+              <Text variant="small" tone="muted" style={{ marginBottom: spacing.md }}>
+                Esta acción notificará a todos los artistas con postulación activa.
+              </Text>
+              <TextInput
+                style={{
+                  backgroundColor: colors.surfaceAlt,
+                  borderRadius: 12,
+                  padding: 14,
+                  fontSize: 14,
+                  fontFamily: 'Inter_500Medium',
+                  color: colors.text,
+                  minHeight: 100,
+                  textAlignVertical: 'top',
+                  marginBottom: spacing.md,
+                }}
+                placeholder="Motivo (opcional)"
+                placeholderTextColor={colors.textMuted}
+                multiline
+                numberOfLines={4}
+                value={cancelReason}
+                onChangeText={setCancelReason}
+                maxLength={500}
+              />
+              <View style={{ flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm }}>
+                <Button
+                  variant="ghost"
+                  style={{ flex: 1 }}
+                  onPress={() => { setShowCancelModal(false); setCancelReason(''); }}
+                  disabled={cancelling}
+                >
+                  Volver
+                </Button>
+                <Button
+                  variant="primary"
+                  style={{ flex: 1, backgroundColor: colors.danger }}
+                  loading={cancelling}
+                  onPress={confirmCancel}
+                >
                 Cancelar evento
               </Button>
             </View>
           </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
     </Screen>

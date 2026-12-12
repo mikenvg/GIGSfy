@@ -211,21 +211,20 @@ const SplashScreen = () => {
 const navigationRef = createNavigationContainerRef();
 
 const AppContent = () => {
-  const { user, loading } = useAuth();
+  const { user, loading, needsOnboarding, setNeedsOnboarding } = useAuth();
   const { isDark, colors } = useTheme();
   const setupDoneRef = useRef(false);
-  const [onboardingChecked, setOnboardingChecked] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
 
+  // Sincroniza flag del contexto al estado local
   useEffect(() => {
-    (async () => {
-      try {
-        const v = await AsyncStorage.getItem(ONBOARDING_KEY);
-        setShowOnboarding(v !== '1');
-      } catch { setShowOnboarding(false); }
-      finally { setOnboardingChecked(true); }
-    })();
-  }, []);
+    setShowOnboarding(needsOnboarding === true);
+  }, [needsOnboarding]);
+
+  const clearOnboarding = () => {
+    setNeedsOnboarding(false);
+    setShowOnboarding(false);
+  };
 
   useEffect(() => {
     if (!user || setupDoneRef.current) return;
@@ -255,13 +254,15 @@ const AppContent = () => {
     },
   };
 
-  if (loading || !onboardingChecked) return <SplashScreen />;
+  if (loading) return <SplashScreen />;
 
   return (
     <NavigationContainer ref={navigationRef} theme={navTheme} navigationInChildEnabled>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       {showOnboarding && !user ? (
-        <OnboardingScreen onFinish={() => setShowOnboarding(false)} />
+        <OnboardingScreen onFinish={clearOnboarding} />
+      ) : showOnboarding && user ? (
+        <OnboardingScreen onFinish={clearOnboarding} />
       ) : !user ? (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Login" component={LoginScreen} />

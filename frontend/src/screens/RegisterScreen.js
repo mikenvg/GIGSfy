@@ -66,8 +66,9 @@ const RegisterScreen = ({ navigation }) => {
       phone: formData.phone ? `${prefix.prefix} ${formData.phone}` : '',
     });
 
-    if (result?.success) navigation.replace('EventsList');
-    else Alert.alert('Error de registro', result?.message || 'Error al registrar. Inténtalo de nuevo.');
+    if (result?.success) {
+      // Flag set in AuthContext.register()
+    } else Alert.alert('Error de registro', result?.message || 'Error al registrar. Inténtalo de nuevo.');
   };
 
   const RoleButton = ({ value, Icon, label }) => {

@@ -6,6 +6,7 @@ import {
   Bell, Inbox as InboxIcon, Sparkles, Sparkle, Users, MapPin,
 } from 'lucide-react-native';
 import { Screen, Text, IconButton, EmptyState, Chip } from '../components/ui';
+import { Image } from 'react-native';
 import { useTheme } from '../theme';
 import PostCard from '../components/feed/PostCard';
 import FeedSkeleton from '../components/feed/FeedSkeleton';
@@ -105,9 +106,13 @@ const FeedScreen = ({ navigation }) => {
         flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
         paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md,
       }}>
-        <View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Image
+            source={require('../../assets/images/logo.png')}
+            style={{ width: 28, height: 28, borderRadius: 14 }}
+            resizeMode="contain"
+          />
           <Text variant="display" style={{ fontSize: 26 }}>GIGSfy</Text>
-          <Text variant="caption" tone="muted">Tu feed personalizado</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 4 }}>
           <IconButton

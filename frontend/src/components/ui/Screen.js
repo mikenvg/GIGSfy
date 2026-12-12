@@ -22,7 +22,7 @@ const Screen = ({
 
   const Wrapper = keyboardAvoiding ? KeyboardAvoidingView : View;
   const wrapperProps = keyboardAvoiding
-    ? { behavior: Platform.OS === 'ios' ? 'padding' : undefined, style: { flex: 1 } }
+    ? { behavior: Platform.OS === 'ios' ? 'padding' : 'height', style: { flex: 1 }, keyboardVerticalOffset: 0 }
     : { style: { flex: 1 } };
 
   return (

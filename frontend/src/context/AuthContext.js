@@ -2,6 +2,8 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { authAPI, notificationsAPI } from '../services/api';
 
+const NEEDS_ONBOARDING_KEY = '@gigsfy/needs_onboarding';
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -17,16 +19,19 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
 
   useEffect(() => {
     const loadUser = async () => {
       try {
         const savedUser = await AsyncStorage.getItem('user');
         const savedToken = await AsyncStorage.getItem('token');
+        const needsOnboardingFlag = await AsyncStorage.getItem(NEEDS_ONBOARDING_KEY);
         if (savedUser && savedToken) {
           setUser(JSON.parse(savedUser));
           setToken(savedToken);
         }
+        setNeedsOnboarding(needsOnboardingFlag === '1');
       } catch (e) {
         console.error('Error cargando sesión:', e);
       } finally {
@@ -47,8 +52,10 @@ export const AuthProvider = ({ children }) => {
         const { user: userData, token: userToken } = response.data;
         setUser(userData);
         setToken(userToken);
+        setNeedsOnboarding(false);
         await AsyncStorage.setItem('token', userToken);
         await AsyncStorage.setItem('user', JSON.stringify(userData));
+        await AsyncStorage.removeItem(NEEDS_ONBOARDING_KEY);
         return { success: true };
       }
 
@@ -75,8 +82,10 @@ export const AuthProvider = ({ children }) => {
         const { user: newUser, token: newToken } = response.data;
         setUser(newUser);
         setToken(newToken);
+        setNeedsOnboarding(true);
         await AsyncStorage.setItem('token', newToken);
         await AsyncStorage.setItem('user', JSON.stringify(newUser));
+        await AsyncStorage.setItem(NEEDS_ONBOARDING_KEY, '1');
         return { success: true };
       }
 
@@ -138,8 +147,10 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
       setToken(null);
       setError(null);
+      setNeedsOnboarding(false);
       await AsyncStorage.removeItem('token');
       await AsyncStorage.removeItem('user');
+      await AsyncStorage.removeItem(NEEDS_ONBOARDING_KEY);
     }
   };
 
@@ -154,6 +165,8 @@ export const AuthProvider = ({ children }) => {
     updateUser,
     updateProfileImage,
     isAuthenticated: !!token,
+    needsOnboarding,
+    setNeedsOnboarding,
   };
 
   return (

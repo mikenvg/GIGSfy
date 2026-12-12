@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  View, FlatList, KeyboardAvoidingView, Platform, TouchableOpacity, ActivityIndicator,
+  View, FlatList, Platform, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView,
 } from 'react-native';
 import { Send, Trash2, Heart, MessageSquare, CornerDownRight, X } from 'lucide-react-native';
 import { Screen, Header, Text, Avatar, Input, EmptyState } from '../components/ui';
@@ -224,7 +224,7 @@ const CommentsScreen = ({ route, navigation }) => {
   };
 
   return (
-    <Screen edges={['top', 'left', 'right']} keyboardAvoiding>
+    <Screen edges={['top', 'left', 'right']}>
       <Header title="Comentarios" subtitle={title} showBack onBack={() => navigation.goBack()} />
       {loading ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -256,10 +256,16 @@ const CommentsScreen = ({ route, navigation }) => {
               description="Aún no hay comentarios. Usa @ para mencionar a alguien."
             />
           }
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
         />
       )}
 
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={80}
+        style={{ flex: 1 }}
+      >
         {/* Banner de respuesta activa */}
         {replyTo ? (
           <View style={{

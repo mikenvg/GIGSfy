@@ -38,7 +38,7 @@ const OnboardingScreen = ({ onFinish }) => {
   const [index, setIndex] = useState(0);
 
   const complete = async () => {
-    try { await AsyncStorage.setItem(ONBOARDING_KEY, '1'); } catch {}
+    // No marcamos onboarding_completed global para permitir onboarding por usuario nuevo
     onFinish?.();
   };
 
