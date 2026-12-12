@@ -21,7 +21,7 @@ Proyecto de Fin de Ciclo (FP Grado Superior DAM). Presentación: **22 de diciemb
 
 ```
 TFC/
-├── backend-fresh/   # API REST Laravel 10
+├── backend/   # API REST Laravel 10
 │   ├── app/Http/Controllers   # 14 controladores
 │   ├── app/Http/Requests      # Form Requests (validación)
 │   ├── app/Http/Resources     # API Resources (respuestas homogéneas)
@@ -63,7 +63,7 @@ Requisitos: Laragon con **PHP 8.3** y **MySQL 8.4**, **Node 22**, Composer, la a
 ### 1. Backend
 
 ```powershell
-cd backend-fresh
+cd backend
 composer install
 copy .env.example .env        # ajusta DB_DATABASE=gigsfy, DB_USERNAME=root, APP_URL=http://<IP-del-PC>:8000
 php artisan key:generate
@@ -97,7 +97,7 @@ copy .env.example .env        # EXPO_PUBLIC_API_HOST=http://<IP-del-PC>:8000
 npx expo start -c
 ```
 
-Escanea el QR con la cámara del iPhone (Expo Go). Si la IP del PC cambia, actualiza `APP_URL` en `backend-fresh/.env` y `EXPO_PUBLIC_API_HOST` en `frontend/.env`, y reinicia ambos.
+Escanea el QR con la cámara del iPhone (Expo Go). Si la IP del PC cambia, actualiza `APP_URL` en `backend/.env` y `EXPO_PUBLIC_API_HOST` en `frontend/.env`, y reinicia ambos.
 
 ## Cuentas de demo
 
@@ -118,7 +118,7 @@ Datos cargados: 41 usuarios (22 artistas, 19 promotores), 108 medias (45 fotos, 
 
 ```powershell
 # Backend (20 tests, SQLite en memoria)
-cd backend-fresh
+cd backend
 C:\laragon\bin\php\php-8.3.30-Win32-vs16-x64\php.exe artisan test
 
 # Frontend (6 suites, 17 tests)
